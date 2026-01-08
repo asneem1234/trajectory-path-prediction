@@ -1,0 +1,55 @@
+# Model Configuration
+model:
+  type: "quantum_lstm"  # Options: lstm, transformer, quantum_lstm, quantum_transformer, ensemble
+  input_size: 4  # x, y, vx, vy
+  hidden_size: 128
+  n_qubits: 4
+  n_quantum_layers: 2
+  output_size: 2  # x, y
+  num_layers: 2
+  dropout: 0.2
+
+# Training Configuration
+training:
+  batch_size: 32
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 1e-5
+  early_stopping_patience: 15
+  device: "cuda"  # cuda or cpu
+
+# Data Configuration
+data:
+  sequence_length: 20
+  prediction_horizon: 10
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  normalize: true
+  
+  # Data generation
+  n_samples: 10000
+  scenario_distribution:
+    straight: 0.4
+    lane_change: 0.3
+    turn: 0.3
+
+# Quantum Configuration
+quantum:
+  backend: "aer_simulator"  # Options: aer_simulator, qasm_simulator
+  shots: 1024
+  optimizer: "COBYLA"  # Options: COBYLA, SPSA, Adam
+  max_iterations: 100
+
+# Paths
+paths:
+  data_dir: "./data"
+  model_dir: "./models"
+  log_dir: "./logs"
+  checkpoint_path: "./models/best_model.pth"
+
+# Logging
+logging:
+  level: "INFO"
+  use_tensorboard: true
+  save_frequency: 10  # Save every N epochs
