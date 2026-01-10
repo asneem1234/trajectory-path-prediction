@@ -36,6 +36,32 @@ pip install -r requirements.txt
 python -c "import torch; import qiskit; import pennylane; print('All dependencies installed successfully!')"
 ```
 
+## Dataset Setup
+
+### NGSIM US 101 Dataset
+
+This project uses the **NGSIM US 101 vehicle trajectory dataset** - real-world freeway traffic data.
+
+**Dataset Already Included:**
+The dataset is located in the `data/` folder:
+- `trajectories-0750am-0805am.txt` - Main trajectory data
+- `trajectory-data-dictionary.htm` - Data format documentation
+
+**Loading the Data:**
+```python
+from src.data.ngsim_loader import load_ngsim_us101
+
+# Load and prepare the dataset
+X, y, vehicle_ids = load_ngsim_us101()
+```
+
+**Dataset Details:**
+- Location: US 101 Highway, Los Angeles
+- ~6,000 real vehicle trajectories
+- 10 Hz sampling (high frequency)
+- 30-frame observation (3 sec) + 50-frame prediction (5 sec)
+- Lane changes, car-following, and merging scenarios
+
 ## Quick Start
 
 ### Option 1: Run Training Script
@@ -45,7 +71,8 @@ python train.py
 ```
 
 This will:
-- Generate synthetic trajectory data
+- Download ETH/UCY dataset (if not already present)
+- Preprocess trajectory data
 - Train both classical and quantum models
 - Compare results
 - Save models to `models/` directory

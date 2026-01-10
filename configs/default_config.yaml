@@ -20,19 +20,33 @@ training:
 
 # Data Configuration
 data:
-  sequence_length: 20
-  prediction_horizon: 10
+  # Dataset selection
+  dataset: "ngsim"  # Options: ngsim, synthetic
+  
+  # NGSIM US 101 dataset settings
+  ngsim:
+    data_path: "./data/trajectories-0750am-0805am.txt"
+    obs_len: 30   # Observation length (3.0 seconds at 10 Hz)
+    pred_len: 50  # Prediction length (5.0 seconds at 10 Hz)
+    min_trajectory_length: 80  # Minimum frames required
+    stride: 10    # Sliding window stride
+    vehicle_classes: [2]  # Filter: 1=motorcycle, 2=auto, 3=truck (null=all)
+    use_meters: true  # Convert from feet to meters
+  
+  # Data split settings
   train_ratio: 0.7
   val_ratio: 0.15
   test_ratio: 0.15
   normalize: true
+  split_by_vehicle: true  # Prevent data leakage
   
-  # Data generation
-  n_samples: 10000
-  scenario_distribution:
-    straight: 0.4
-    lane_change: 0.3
-    turn: 0.3
+  # Synthetic data generation (fallback for testing)
+  synthetic:
+    n_samples: 10000
+    scenario_distribution:
+      straight: 0.4
+      lane_change: 0.3
+      turn: 0.3
 
 # Quantum Configuration
 quantum:

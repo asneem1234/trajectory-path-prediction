@@ -9,14 +9,17 @@ This project combines classical deep learning approaches with quantum computing 
 - **Classical Neural Networks**: LSTM/Transformer models for sequence prediction
 - **Quantum Algorithms**: Quantum optimization and quantum machine learning for path planning
 - **Hybrid Architecture**: Integration of quantum circuits into classical ML pipelines
+- **Dataset**: NGSIM US 101 - real-world vehicle trajectory data from California freeway
 
 ## Features
 
-- 🚗 Vehicle trajectory prediction using historical data
+- 🚗 Vehicle trajectory prediction using NGSIM US 101 real-world dataset
 - 🔮 Quantum-enhanced path optimization
 - 🧠 Hybrid quantum-classical neural networks
-- 📊 Comprehensive evaluation metrics
+- 📊 Comprehensive evaluation metrics (ADE/FDE)
 - 🎯 Real-time inference capabilities
+- 🛣️ Real highway driving scenarios (lane changes, car-following)
+- 📈 High-frequency data at 10 Hz sampling rate
 
 ## Project Structure
 

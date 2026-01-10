@@ -43,6 +43,9 @@ data/processed/
 *.pkl
 *.pickle
 
+# Large NGSIM dataset file (>100MB)
+data/trajectories-0750am-0805am.txt
+
 # Models
 models/*.pth
 models/*.pt
